@@ -5,6 +5,17 @@ import type { User } from "~/models/user.server";
 
 const DEFAULT_REDIRECT = "/";
 
+// Fixed origin used only to resolve a candidate path the way a browser would.
+const REDIRECT_CHECK_ORIGIN = "http://safe-redirect.invalid";
+
+// Browsers drop tab, newline and carriage return anywhere in a URL, trim
+// leading C0 controls and spaces, and read "\" as "/" in http(s) URLs, so
+// "/\evil.com" or "/\t/evil.com" become "//evil.com", a link to another site.
+// A real same-site path never contains raw whitespace, control characters or
+// backslashes (they arrive percent-encoded), so reject them outright.
+// eslint-disable-next-line no-control-regex
+const UNSAFE_REDIRECT_CHARS = /[\s\u0000-\u001F\u007F-\u009F\\]/;
+
 /**
  * This should be used any time the redirect path is user-provided
  * (Like the query string on our login/signup pages). This avoids
@@ -21,6 +32,22 @@ export function safeRedirect(
   }
 
   if (!to.startsWith("/") || to.startsWith("//")) {
+    return defaultRedirect;
+  }
+
+  if (UNSAFE_REDIRECT_CHARS.test(to)) {
+    return defaultRedirect;
+  }
+
+  // Defense in depth: resolve the path with the same URL parser browsers use
+  // and make sure it still points at our own origin.
+  let resolved: URL;
+  try {
+    resolved = new URL(to, REDIRECT_CHECK_ORIGIN);
+  } catch {
+    return defaultRedirect;
+  }
+  if (resolved.origin !== REDIRECT_CHECK_ORIGIN) {
     return defaultRedirect;
   }
 
