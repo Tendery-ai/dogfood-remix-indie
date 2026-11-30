@@ -24,6 +24,28 @@ export function safeRedirect(
     return defaultRedirect;
   }
 
+  // Control characters, whitespace (incl. unicode) and raw backslashes are
+  // normalized away by browsers (e.g. "/\evil.com" -> "//evil.com").
+  // eslint-disable-next-line no-control-regex
+  if (/[\u0000-\u001f\u007f\s\\]/.test(to)) {
+    return defaultRedirect;
+  }
+
+  // Percent-encoded backslashes are rejected anywhere in the target.
+  if (/%5c/i.test(to)) {
+    return defaultRedirect;
+  }
+
+  // The target must resolve against a dummy origin without changing it.
+  try {
+    const base = "http://dummy.invalid";
+    if (new URL(to, base).origin !== base) {
+      return defaultRedirect;
+    }
+  } catch {
+    return defaultRedirect;
+  }
+
   return to;
 }
 
