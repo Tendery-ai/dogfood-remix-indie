@@ -8,6 +8,7 @@ import {
 } from "@remix-run/react";
 import invariant from "tiny-invariant";
 
+import { Markdown } from "~/components/markdown";
 import { deleteNote, getNote } from "~/models/note.server";
 import { requireUserId } from "~/session.server";
 
@@ -37,7 +38,9 @@ export default function NoteDetailsPage() {
   return (
     <div>
       <h3 className="text-2xl font-bold">{data.note.title}</h3>
-      <p className="py-6">{data.note.body}</p>
+      <div className="py-6">
+        <Markdown>{data.note.body}</Markdown>
+      </div>
       <hr className="my-4" />
       <Form method="post">
         <button

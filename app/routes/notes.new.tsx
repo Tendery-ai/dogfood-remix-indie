@@ -78,10 +78,14 @@ export default function NewNotePage() {
       <div>
         <label className="flex w-full flex-col gap-1">
           <span>Body: </span>
+          <span className="text-sm text-gray-600" id="body-hint">
+            Markdown is supported.
+          </span>
           <textarea
             ref={bodyRef}
             name="body"
             rows={8}
+            aria-describedby="body-hint"
             className="w-full flex-1 rounded-md border-2 border-blue-500 px-3 py-2 text-lg leading-6"
             aria-invalid={actionData?.errors?.body ? true : undefined}
             aria-errormessage={

@@ -1,3 +1,57 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+  .markdown {
+    overflow-wrap: anywhere;
+  }
+  .markdown > * + * {
+    @apply mt-4;
+  }
+  .markdown h1 {
+    @apply text-3xl font-bold;
+  }
+  .markdown h2 {
+    @apply text-2xl font-bold;
+  }
+  .markdown h3 {
+    @apply text-xl font-bold;
+  }
+  .markdown h4,
+  .markdown h5,
+  .markdown h6 {
+    @apply font-bold;
+  }
+  .markdown ul {
+    @apply list-disc pl-6;
+  }
+  .markdown ol {
+    @apply list-decimal pl-6;
+  }
+  .markdown li > ul,
+  .markdown li > ol {
+    @apply mt-1;
+  }
+  .markdown a {
+    @apply text-blue-600 underline;
+  }
+  .markdown blockquote {
+    @apply border-l-4 border-gray-300 pl-4 italic text-gray-600;
+  }
+  .markdown code {
+    @apply rounded bg-gray-100 px-1 py-0.5 font-mono text-sm;
+  }
+  .markdown pre {
+    @apply overflow-x-auto rounded bg-gray-100 p-3;
+  }
+  .markdown pre code {
+    @apply bg-transparent p-0;
+  }
+  .markdown hr {
+    @apply border-gray-300;
+  }
+  .markdown img {
+    @apply max-w-full;
+  }
+}
