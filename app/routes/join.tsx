@@ -132,9 +132,12 @@ export default function Join() {
                 type="password"
                 autoComplete="new-password"
                 aria-invalid={actionData?.errors?.password ? true : undefined}
-                aria-describedby="password-error"
+                aria-describedby="password-hint password-error"
                 className="w-full rounded border border-gray-500 px-2 py-1 text-lg"
               />
+              <div className="pt-1 text-sm text-gray-500" id="password-hint">
+                At least 8 characters
+              </div>
               {actionData?.errors?.password ? (
                 <div className="pt-1 text-red-700" id="password-error">
                   {actionData.errors.password}
