@@ -15,7 +15,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
   if (typeof title !== "string" || title.length === 0) {
     return json(
-      { errors: { body: null, title: "Title is required" } },
+      { errors: { body: null, title: "Please give your note a title" } },
       { status: 400 },
     );
   }
