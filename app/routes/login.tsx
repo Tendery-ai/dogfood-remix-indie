@@ -127,9 +127,16 @@ export default function LoginPage() {
                 type="password"
                 autoComplete="current-password"
                 aria-invalid={actionData?.errors?.password ? true : undefined}
-                aria-describedby="password-error"
+                aria-describedby={
+                  actionData?.errors?.password
+                    ? "password-hint password-error"
+                    : "password-hint"
+                }
                 className="w-full rounded border border-gray-500 px-2 py-1 text-lg"
               />
+              <div className="pt-1 text-sm text-gray-500" id="password-hint">
+                Use the password you signed up with
+              </div>
               {actionData?.errors?.password ? (
                 <div className="pt-1 text-red-700" id="password-error">
                   {actionData.errors.password}
