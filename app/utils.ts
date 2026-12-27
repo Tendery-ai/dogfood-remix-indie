@@ -1,4 +1,5 @@
 import { useMatches } from "@remix-run/react";
+import { formatDistance } from "date-fns";
 import { useMemo } from "react";
 
 import type { User } from "~/models/user.server";
@@ -73,4 +74,8 @@ export function useUser(): User {
 
 export function validateEmail(email: unknown): email is string {
   return typeof email === "string" && email.length > 3 && email.includes("@");
+}
+
+export function formatCreatedAgo(createdAt: Date, now: Date = new Date()) {
+  return formatDistance(createdAt, now, { addSuffix: true });
 }

@@ -4,12 +4,20 @@ import { Form, Link, NavLink, Outlet, useLoaderData } from "@remix-run/react";
 
 import { getNoteListItems } from "~/models/note.server";
 import { requireUserId } from "~/session.server";
-import { useUser } from "~/utils";
+import { formatCreatedAgo, useUser } from "~/utils";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const userId = await requireUserId(request);
   const noteListItems = await getNoteListItems({ userId });
-  return json({ noteListItems });
+  // The relative time is computed here, once, so the server-rendered HTML and
+  // the hydrating browser show the same text (no clock or timezone mismatch).
+  const now = new Date();
+  return json({
+    noteListItems: noteListItems.map(({ createdAt, ...note }) => ({
+      ...note,
+      createdAgo: formatCreatedAgo(createdAt, now),
+    })),
+  });
 };
 
 export default function NotesPage() {
@@ -54,6 +62,9 @@ export default function NotesPage() {
                     to={note.id}
                   >
                     📝 {note.title}
+                    <span className="block text-sm text-gray-500">
+                      {note.createdAgo}
+                    </span>
                   </NavLink>
                 </li>
               ))}
